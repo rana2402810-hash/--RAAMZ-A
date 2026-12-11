@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAAMZ A | Multimedia Studio</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">RAAMZ <span>A</span></div>
+    <p>Multimedia Image Processing Studio</p>
+    <nav>
+        <a href="#section4">Section 04</a>
+        <a href="#section5">Section 05</a>
+        <a href="#section6">Section 06</a>
+        <a href="#section8">Section 08</a>
+        <a href="#section9">Section 09</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <h1>Welcome to RAAMZ A</h1>
+        <p>Explore Digital Images, Histograms, Color Models & Transforms</p>
+    </section>
+
+    <section class="upload-card">
+        <h2>Upload Your Image</h2>
+        <p>Select an image to start processing</p>
+        <input type="file" id="imageInput" accept="image/*">
+        <button id="uploadBtn">Upload Image</button>
+        <p id="uploadStatus">No image uploaded yet.</p>
+        <img id="preview" alt="Uploaded Image Preview">
+    </section>
+
+    <!-- SECTION 04 -->
+    <section class="section" id="section4">
+        <div class="section-heading">
+            <span>SECTION 04</span>
+            <h2>Digital Images with OpenCV</h2>
+            <p>Image reading, grayscale, threshold, resize and rotation.</p>
+        </div>
+
+        <div class="button-grid">
+            <button data-action="original">Original Image</button>
+            <button data-action="grayscale">Grayscale</button>
+            <button data-action="binary">Binary Threshold (127)</button>
+            <button data-action="binary100">Binary Threshold (100)</button>
+            <button data-action="resize300">Resize (300 × 300)</button>
+            <button data-action="resize150">Resize (150 × 150)</button>
+            <button data-action="rotate90">Rotate 90°</button>
+            <button data-action="rotate180">Rotate 180°</button>
+        </div>
+        <div id="results4" class="results"></div>
+    </section>
+
+    <!-- SECTION 05 -->
+    <section class="section" id="section5">
+        <div class="section-heading">
+            <span>SECTION 05</span>
+            <h2>Image Histogram</h2>
+            <p>Explore pixel intensity distributions using NumPy and OpenCV.</p>
+        </div>
+
+        <div class="button-grid">
+            <button data-action="pltHist">Matplotlib Histogram</button>
+            <button data-action="manualHist">Manual Histogram</button>
+            <button data-action="calcHist">OpenCV calcHist</button>
+            <button data-action="colorHist">Color Histogram (BGR)</button>
+            <button data-action="maskedHist">Masked Histogram</button>
+            <button data-action="hist16">16-Bin Histogram</button>
+            <button data-action="topHist">Top Half Histogram</button>
+            <button data-action="verifyHist">Verify Pixel Count</button>
+        </div>
+        <div id="results5" class="results"></div>
+    </section>
+
+    <!-- SECTION 06 -->
+    <section class="section" id="section6">
+        <div class="section-heading">
+            <span>SECTION 06</span>
+            <h2>Color Models: CMY & CMYK</h2>
+            <p>Understand subtractive color models and color separation.</p>
+        </div>
+
+        <div class="button-grid">
+            <button data-action="cmy">CMY Color Model</button>
+            <button data-action="cmyk">CMYK Color Model</button>
+            <button data-action="channels">CMYK Channels</button>
+            <button data-action="reconstruct">RGB Reconstruction</button>
+        </div>
+
+        <div class="converter">
+            <h3>Single Pixel RGB to CMYK Converter</h3>
+            <div class="pixel-inputs">
+                <label>Red (0-255)
+                    <input type="number" id="red" min="0" max="255" value="255">
+                </label>
+                <label>Green (0-255)
+                    <input type="number" id="green" min="0" max="255" value="0">
+                </label>
+                <label>Blue (0-255)
+                    <input type="number" id="blue" min="0" max="255" value="0">
+                </label>
+            </div>
+            <button id="convertBtn">Convert RGB to CMYK</button>
+            <div id="converterResult"></div>
+        </div>
+
+        <div id="results6" class="results"></div>
+    </section>
+
+    <!-- SECTION 08 -->
+    <section class="section" id="section8">
+        <div class="section-heading">
+            <span>SECTION 08</span>
+            <h2>Discrete Cosine Transform (DCT & IDCT)</h2>
+            <p>8×8 block transform, coefficient thresholding, and image reconstruction.</p>
+        </div>
+
+        <div class="converter">
+            <h3>DCT Threshold Parameter</h3>
+            <div class="pixel-inputs" style="grid-template-columns: 1fr;">
+                <label>Threshold Value (T)
+                    <input type="number" id="dctThreshold" min="0" step="1" value="10">
+                </label>
+            </div>
+        </div>
+
+        <div class="button-grid">
+            <button data-action="dctSpectrum">8×8 DCT Spectrum (Log)</button>
+            <button data-action="dctCompress">Thresholding & IDCT Reconstruction</button>
+        </div>
+        <div id="results8" class="results"></div>
+    </section>
+
+    <!-- SECTION 09 -->
+    <section class="section" id="section9">
+        <div class="section-heading">
+            <span>SECTION 09</span>
+            <h2>Wavelet Transform (2D DWT & IDWT)</h2>
+            <p>Single-level and multi-level sub-band decomposition using PyWavelets.</p>
+        </div>
+
+        <div class="converter">
+            <h3>Wavelet Transform Parameters</h3>
+            <div class="pixel-inputs" style="grid-template-columns: 1fr 1fr;">
+                <label>Wavelet Family
+                    <select id="waveletType">
+                        <option value="db5" selected>Daubechies 5 (db5)</option>
+                        <option value="haar">Haar (haar)</option>
+                        <option value="db1">Daubechies 1 (db1)</option>
+                        <option value="sym2">Symlet 2 (sym2)</option>
+                        <option value="coif1">Coiflet 1 (coif1)</option>
+                    </select>
+                </label>
+                <label>Decomposition Levels (Multi-Level)
+                    <input type="number" id="waveletLevel" min="1" max="5" value="3">
+                </label>
+            </div>
+        </div>
+
+        <div class="button-grid">
+            <button data-action="dwtSingle">Single-Level DWT Bands</button>
+            <button data-action="dwtSingleRec">Single-Level IDWT Reconstruct</button>
+            <button data-action="dwtMulti">Multi-Level DWT Bands</button>
+            <button data-action="dwtMultiRec">Multi-Level IDWT Reconstruct</button>
+        </div>
+        <div id="results9" class="results"></div>
+    </section>
+
+</main>
+
+<footer>
+    <h3>RAAMZ A</h3>
+    <p>Multimedia Systems & Programming</p>
+    <p>Sinai University</p>
+</footer>
+
+<script src="/script.js"></script>
+</body>
+</html>
